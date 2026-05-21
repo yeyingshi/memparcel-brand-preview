@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>memparcel · IP States</title>
+<style>
+  :root{--bg:#050B12;--surface:#0A1219;--line:rgba(181,225,234,.18);--text:#E4EFF4;--muted:#708798;--accent:#B5E1EA;--paper:#F7FBF8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;padding:48px;background:radial-gradient(circle at 70% 0%,rgba(15,135,203,.16),transparent 34%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","PingFang SC",sans-serif}
+  main{max-width:1440px;margin:0 auto}
+  header{display:flex;justify-content:space-between;gap:32px;align-items:end;margin-bottom:30px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+  .kicker{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+  h1{font-size:44px;line-height:1.1;font-weight:760;letter-spacing:-.02em}
+  .summary{max-width:520px;font-size:14px;line-height:1.8;color:#B8CCD4}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .card{border:1px solid var(--line);border-radius:10px;background:rgba(10,18,25,.72);overflow:hidden}
+  .stage{min-height:430px;padding:28px;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,rgba(181,225,234,.055) 1px,transparent 1px),linear-gradient(0deg,rgba(181,225,234,.055) 1px,transparent 1px),rgba(247,251,248,.02);background-size:44px 44px}
+  .stage img{width:100%;height:100%;max-height:360px;object-fit:contain;display:block}
+  .meta{min-height:104px;padding:18px 20px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .name{font-size:16px;font-weight:740}.note{font-size:12px;line-height:1.55;color:var(--muted);margin-top:5px}
+  .downloads{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+  a{display:inline-flex;align-items:center;justify-content:center;min-width:58px;height:34px;border:1px solid var(--accent);border-radius:6px;color:var(--accent);font-size:12px;font-weight:720;text-decoration:none}
+  @media(max-width:1050px){body{padding:28px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{display:block}.summary{margin-top:14px}}
+  @media(max-width:640px){body{padding:18px}.grid{grid-template-columns:1fr}h1{font-size:32px}.stage{min-height:320px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><div class="kicker">memparcel · IP States</div><h1>6 种 IP 状态</h1></div>
+    <p class="summary">基于现在的蓝色人形 IP，保持主轮廓和品牌色，只加入状态符号与轻量动效。SVG 均为透明底，6 个状态都已内置动画。</p>
+  </header>
+  <section class="grid">
+    <article class="card"><div class="stage"><img src="memparcel_ip_thinking.svg" alt="思考状态"></div><div class="meta"><div><div class="name">思考</div><div class="note">头上气泡冒出，表达整理/推理中。</div></div><div class="downloads"><a href="memparcel_ip_thinking.svg">SVG</a><a href="exports/memparcel_ip_thinking.png">PNG</a></div></div></article>
+    <article class="card"><div class="stage"><img src="memparcel_ip_complete.svg" alt="完成状态"></div><div class="meta"><div><div class="name">完成</div><div class="note">绿色对勾 + 闪动撒花，适合确认成功。</div></div><div class="downloads"><a href="memparcel_ip_complete.svg">SVG</a><a href="exports/memparcel_ip_complete.png">PNG</a></div></div></article>
+    <article class="card"><div class="stage"><img src="memparcel_ip_alert.svg" alt="提示状态"></div><div class="meta"><div><div class="name">提示</div><div class="note">紧张姿态 + 红色感叹号，适合风险提示。</div></div><div class="downloads"><a href="memparcel_ip_alert.svg">SVG</a><a href="exports/memparcel_ip_alert.png">PNG</a></div></div></article>
+    <article class="card"><div class="stage"><img src="memparcel_ip_error.svg" alt="出错状态"></div><div class="meta"><div><div class="name">出错</div><div class="note">晕倒横置 + 眩晕符号，用于失败/异常。</div></div><div class="downloads"><a href="memparcel_ip_error.svg">SVG</a><a href="exports/memparcel_ip_error.png">PNG</a></div></div></article>
+    <article class="card"><div class="stage"><img src="memparcel_ip_sleep.svg" alt="休眠状态"></div><div class="meta"><div><div class="name">休眠</div><div class="note">轻微倾斜 + ZZZ，适合空闲/暂停。</div></div><div class="downloads"><a href="memparcel_ip_sleep.svg">SVG</a><a href="exports/memparcel_ip_sleep.png">PNG</a></div></div></article>
+    <article class="card"><div class="stage"><img src="memparcel_ip_daily_breathing.svg" alt="日常状态"></div><div class="meta"><div><div class="name">日常</div><div class="note">呼吸律动动画，适合默认 idle 状态。</div></div><div class="downloads"><a href="memparcel_ip_daily_breathing.svg">SVG</a><a href="exports/memparcel_ip_daily_breathing.png">PNG</a></div></div></article>
+  </section>
+</main>
+</body>
+</html>

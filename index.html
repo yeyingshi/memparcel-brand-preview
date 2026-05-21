@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>memparcel · Logo Theme Selection</title>
+<style>
+  :root{
+    --bg:#050B12;
+    --surface:#0A1219;
+    --surface-2:#0E1F2C;
+    --ink:#E4EFF4;
+    --muted:#708798;
+    --line:rgba(181,225,234,.16);
+    --accent:#B5E1EA;
+    --paper:#F7FBF8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 70% 0%, rgba(181,225,234,.10), transparent 38%),
+      var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","PingFang SC",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  body{padding:56px}
+  .wrap{max-width:1440px;margin:0 auto}
+  header{
+    display:grid;
+    grid-template-columns:1fr 420px;
+    gap:48px;
+    align-items:end;
+    padding-bottom:36px;
+    border-bottom:1px solid var(--line);
+  }
+  .kicker{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:12px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:18px;
+  }
+  h1{font-size:54px;line-height:1.02;font-weight:760;letter-spacing:-.02em;max-width:840px}
+  .summary{font-size:15px;line-height:1.75;color:#B8CCD4}
+  .decision{
+    margin-top:34px;
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:22px;
+  }
+  .panel{
+    background:linear-gradient(135deg, rgba(181,225,234,.06), rgba(255,255,255,.015));
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:22px;
+  }
+  h2{font-size:18px;font-weight:720;margin-bottom:14px}
+  .panel p{font-size:14px;line-height:1.8;color:#B8CCD4}
+  .tokens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .token{border:1px solid var(--line);border-radius:8px;padding:14px;min-height:104px;display:flex;flex-direction:column;justify-content:space-between;background:rgba(5,11,18,.34)}
+  .swatch{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.18)}
+  .bg{background:#050B12}.surface{background:#0A1219}.accent{background:#B5E1EA}.paper{background:#F7FBF8}
+  .token b{font-size:12px;color:var(--ink)}
+  .token span{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--muted)}
+  .asset-section{margin-top:42px}
+  .asset-section h2{margin-bottom:6px}
+  .section-note{font-size:13px;line-height:1.7;color:var(--muted);margin-bottom:18px}
+  .logo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .hero-logo{margin-top:42px}
+  .hero-logo .stage{min-height:380px;padding:22px}
+  .hero-logo img{max-height:280px}
+  .wide-grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px}
+  .asset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .asset-card{
+    overflow:hidden;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:rgba(10,18,25,.68);
+  }
+  .stage{
+    min-height:360px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:34px;
+    background:
+      linear-gradient(90deg,rgba(181,225,234,.055) 1px,transparent 1px),
+      linear-gradient(0deg,rgba(181,225,234,.055) 1px,transparent 1px),
+      rgba(247,251,248,.03);
+    background-size:44px 44px;
+  }
+  .stage.paper{background:#F7FBF8}
+  .stage.dark{background:linear-gradient(135deg,#050B12,#0E1F2C)}
+  .stage img{width:100%;height:100%;max-height:300px;object-fit:contain;display:block}
+  .asset-card.full{grid-column:span 2}
+  .asset-card.full .stage{min-height:360px}
+  .wide-card .stage{min-height:320px;padding:22px}
+  .wide-card img{max-height:260px}
+  .meta{
+    min-height:90px;
+    border-top:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    padding:18px 20px;
+  }
+  .name{font-size:15px;font-weight:720}
+  .note{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.55}
+  a{color:var(--ink);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .download{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:58px;
+    height:34px;
+    border:1px solid var(--accent);
+    border-radius:6px;
+    color:var(--accent);
+    font-size:12px;
+    font-weight:720;
+  }
+  .downloads{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+  .theme-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+  .theme-card{border:1px solid var(--line);border-radius:10px;background:rgba(10,18,25,.68);overflow:hidden}
+  .theme-preview{height:112px;padding:14px;display:flex;gap:8px;align-items:flex-end}
+  .theme-swatch{height:68px;flex:1;border-radius:8px;border:1px solid rgba(255,255,255,.15)}
+  .theme-info{padding:15px;border-top:1px solid var(--line)}
+  .theme-tag{display:inline-flex;margin-bottom:9px;padding:3px 8px;border:1px solid var(--line);border-radius:999px;color:var(--accent);font-size:11px}
+  .theme-note{font-size:12px;line-height:1.55;color:var(--muted)}
+  .theme-code{margin-top:10px;display:grid;gap:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#93AAB6}
+  .theme-pair-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+  .theme-pair .stage{min-height:250px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .theme-pair .stage img{max-height:190px}
+  .theme-pair .meta{display:block;min-height:120px}
+  .theme-pair .downloads{justify-content:flex-start;margin-top:14px}
+  .compare{margin-top:42px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  @media (max-width:1000px){
+    body{padding:28px}
+    header,.decision,.asset-grid,.compare,.logo-grid,.theme-grid,.theme-pair-grid{grid-template-columns:1fr}
+    h1{font-size:38px}
+    .asset-card.full{grid-column:auto}
+    .tokens{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:560px){
+    body{padding:18px}
+    h1{font-size:31px}
+    .stage{min-height:280px;padding:22px}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div>
+      <div class="kicker">memparcel · Logo Theme Selection</div>
+      <h1>终版蓝黑配色下的 Logo 尺寸和主题方案</h1>
+    </div>
+    <p class="summary">保留现在确认的横版 logo 风格，同时给人形 logo 做 90%、80%、70% 三档缩小方案；下面 5 套主题用于选择媒体号头像和 App Icon 的最终配色。</p>
+  </header>
+
+  <section class="decision">
+    <div class="panel">
+      <h2>判断</h2>
+      <p>图三里右侧的蓝黑方向更符合品牌语言，但需要收敛到 Glacier Cyan，而不是普通 SaaS 蓝。黑白版本保留为单色印刷、极小尺寸、法律文件、第三方受限场景使用；主视觉、媒体头像、官网和完整 logo 都走深蓝青背景 + 冷白留白。</p>
+    </div>
+    <div class="panel">
+      <h2>背景色</h2>
+      <div class="tokens">
+        <div class="token"><div class="swatch bg"></div><b>BG</b><span>#050B12</span></div>
+        <div class="token"><div class="swatch surface"></div><b>Surface</b><span>#0A1219</span></div>
+        <div class="token"><div class="swatch accent"></div><b>Accent</b><span>#B5E1EA</span></div>
+        <div class="token"><div class="swatch paper"></div><b>Cutout</b><span>#F7FBF8</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="asset-section">
+    <h2>横版 Logo · 人形尺寸</h2>
+    <p class="section-note">保留现在这版作为 Current，同时只缩小左侧人形，wordmark、背景和整体横版画布保持一致。</p>
+    <div class="logo-grid">
+      <article class="asset-card wide-card">
+        <div class="stage dark"><img src="_logo_flat/memparcel_horizontal_logo_current.svg" alt="Current memparcel horizontal logo"></div>
+        <div class="meta">
+          <div><div class="name">Current · 保留当前</div><div class="note">源图比例，保留你确认过的颜色、渐变和阴影。</div></div>
+          <div class="downloads"><a class="download" href="_logo_flat/memparcel_horizontal_logo_current.svg">SVG</a><a class="download" href="_exports/memparcel_horizontal_logo_current_2400.png">PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card wide-card">
+        <div class="stage dark"><img src="_logo_flat/memparcel_horizontal_logo_mark_90.svg" alt="memparcel horizontal logo 90 percent mark"></div>
+        <div class="meta">
+          <div><div class="name">Mark 90%</div><div class="note">轻微缩小，人形仍然有主视觉存在感。</div></div>
+          <div class="downloads"><a class="download" href="_logo_flat/memparcel_horizontal_logo_mark_90.svg">SVG</a><a class="download" href="_exports/memparcel_horizontal_logo_mark_90_2400.png">PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card wide-card">
+        <div class="stage dark"><img src="_logo_flat/memparcel_horizontal_logo_mark_80.svg" alt="memparcel horizontal logo 80 percent mark"></div>
+        <div class="meta">
+          <div><div class="name">Mark 80%</div><div class="note">推荐优先看这一版，图形和文字关系更平衡。</div></div>
+          <div class="downloads"><a class="download" href="_logo_flat/memparcel_horizontal_logo_mark_80.svg">SVG</a><a class="download" href="_exports/memparcel_horizontal_logo_mark_80_2400.png">PNG</a></div>
+        </div>
+      </article>
+      <article class="asset-card wide-card">
+        <div class="stage dark"><img src="_logo_flat/memparcel_horizontal_logo_mark_70.svg" alt="memparcel horizontal logo 70 percent mark"></div>
+        <div class="meta">
+          <div><div class="name">Mark 70%</div><div class="note">更克制，适合公司完整 logo 展示和官网头部。</div></div>
+          <div class="downloads"><a class="download" href="_logo_flat/memparcel_horizontal_logo_mark_70.svg">SVG</a><a class="download" href="_exports/memparcel_horizontal_logo_mark_70_2400.png">PNG</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="asset-section">
+    <h2>5 套主题配色</h2>
+    <p class="section-note">都从终版 logo 的蓝黑体系出发，只调整冷青、亮蓝、钢青、靛紫的比例，避免回到图二那种普通蓝白渐变。</p>
+    <div class="theme-grid">
+      <article class="theme-card">
+        <div class="theme-preview" style="background:linear-gradient(135deg,#020C15,#061521,#091A2A)"><div class="theme-swatch" style="background:#00ADE1"></div><div class="theme-swatch" style="background:#0F87CB"></div><div class="theme-swatch" style="background:#006AAF"></div></div>
+        <div class="theme-info"><span class="theme-tag">最贴近终版</span><div class="name">01 Final Azure</div><p class="theme-note">保留终版蓝黑气质，识别最稳，适合作为默认主方案。</p><div class="theme-code"><span>#020C15 / #061521 / #091A2A</span><span>#00ADE1 / #0F87CB / #006AAF</span></div></div>
+      </article>
+      <article class="theme-card">
+        <div class="theme-preview" style="background:linear-gradient(135deg,#021012,#062026,#08323A)"><div class="theme-swatch" style="background:#38E1E0"></div><div class="theme-swatch" style="background:#0F87CB"></div><div class="theme-swatch" style="background:#0570A9"></div></div>
+        <div class="theme-info"><span class="theme-tag">更科技</span><div class="name">02 Cyan Vault</div><p class="theme-note">在终版蓝里加一点青绿，科技感更明显，但不偏荧光。</p><div class="theme-code"><span>#021012 / #062026 / #08323A</span><span>#38E1E0 / #0F87CB / #0570A9</span></div></div>
+      </article>
+      <article class="theme-card">
+        <div class="theme-preview" style="background:linear-gradient(135deg,#030A14,#07172A,#0B2340)"><div class="theme-swatch" style="background:#42BFFF"></div><div class="theme-swatch" style="background:#0F87CB"></div><div class="theme-swatch" style="background:#0B58BF"></div></div>
+        <div class="theme-info"><span class="theme-tag">更清晰</span><div class="name">03 Polar Signal</div><p class="theme-note">蓝色更亮，缩小后对比更强，适合媒体头像和小图标。</p><div class="theme-code"><span>#030A14 / #07172A / #0B2340</span><span>#42BFFF / #0F87CB / #0B58BF</span></div></div>
+      </article>
+      <article class="theme-card">
+        <div class="theme-preview" style="background:linear-gradient(135deg,#06100F,#0B1B1E,#10282B)"><div class="theme-swatch" style="background:#7CE6C9"></div><div class="theme-swatch" style="background:#0F87CB"></div><div class="theme-swatch" style="background:#147D91"></div></div>
+        <div class="theme-info"><span class="theme-tag">更克制</span><div class="name">04 Frosted Steel</div><p class="theme-note">冷金属和冰青混合，更沉稳，适合偏高端工具感。</p><div class="theme-code"><span>#06100F / #0B1B1E / #10282B</span><span>#7CE6C9 / #0F87CB / #147D91</span></div></div>
+      </article>
+      <article class="theme-card">
+        <div class="theme-preview" style="background:linear-gradient(135deg,#050A16,#0B1427,#131D34)"><div class="theme-swatch" style="background:#44C8FF"></div><div class="theme-swatch" style="background:#0F87CB"></div><div class="theme-swatch" style="background:#5867D9"></div></div>
+        <div class="theme-info"><span class="theme-tag">更有记忆点</span><div class="name">05 Ion Indigo</div><p class="theme-note">在终版蓝基础上加入少量靛紫，视觉记忆更强。</p><div class="theme-code"><span>#050A16 / #0B1427 / #131D34</span><span>#44C8FF / #0F87CB / #5867D9</span></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="asset-section">
+    <h2>媒体号头像 / App Icon 主题版</h2>
+    <p class="section-note">参考图二的“白底品牌头像 + 描边 App Icon”结构，但颜色全部按上面的主题方案重做。</p>
+    <div class="theme-pair-grid">
+      <article class="asset-card theme-pair"><div class="stage"><img src="_logo_flat/theme_01_media_avatar.svg" alt="Theme 01 media avatar"><img src="_logo_flat/theme_01_app_icon.svg" alt="Theme 01 app icon"></div><div class="meta"><div class="name">01 Final Azure</div><div class="note">最接近终版 logo，建议作为默认优先方案。</div><div class="downloads"><a class="download" href="_logo_flat/theme_01_media_avatar.svg">头像 SVG</a><a class="download" href="_exports/theme_01_media_avatar_1080.png">头像 PNG</a><a class="download" href="_logo_flat/theme_01_app_icon.svg">Icon SVG</a><a class="download" href="_exports/theme_01_app_icon_1024.png">Icon PNG</a></div></div></article>
+      <article class="asset-card theme-pair"><div class="stage"><img src="_logo_flat/theme_02_media_avatar.svg" alt="Theme 02 media avatar"><img src="_logo_flat/theme_02_app_icon.svg" alt="Theme 02 app icon"></div><div class="meta"><div class="name">02 Cyan Vault</div><div class="note">更偏科技青，明亮但没有普通 SaaS 蓝的感觉。</div><div class="downloads"><a class="download" href="_logo_flat/theme_02_media_avatar.svg">头像 SVG</a><a class="download" href="_exports/theme_02_media_avatar_1080.png">头像 PNG</a><a class="download" href="_logo_flat/theme_02_app_icon.svg">Icon SVG</a><a class="download" href="_exports/theme_02_app_icon_1024.png">Icon PNG</a></div></div></article>
+      <article class="asset-card theme-pair"><div class="stage"><img src="_logo_flat/theme_03_media_avatar.svg" alt="Theme 03 media avatar"><img src="_logo_flat/theme_03_app_icon.svg" alt="Theme 03 app icon"></div><div class="meta"><div class="name">03 Polar Signal</div><div class="note">小尺寸最清晰，蓝色信号感更强。</div><div class="downloads"><a class="download" href="_logo_flat/theme_03_media_avatar.svg">头像 SVG</a><a class="download" href="_exports/theme_03_media_avatar_1080.png">头像 PNG</a><a class="download" href="_logo_flat/theme_03_app_icon.svg">Icon SVG</a><a class="download" href="_exports/theme_03_app_icon_1024.png">Icon PNG</a></div></div></article>
+      <article class="asset-card theme-pair"><div class="stage"><img src="_logo_flat/theme_04_media_avatar.svg" alt="Theme 04 media avatar"><img src="_logo_flat/theme_04_app_icon.svg" alt="Theme 04 app icon"></div><div class="meta"><div class="name">04 Frosted Steel</div><div class="note">更冷静克制，品牌 IP 感弱一点，工具感更强。</div><div class="downloads"><a class="download" href="_logo_flat/theme_04_media_avatar.svg">头像 SVG</a><a class="download" href="_exports/theme_04_media_avatar_1080.png">头像 PNG</a><a class="download" href="_logo_flat/theme_04_app_icon.svg">Icon SVG</a><a class="download" href="_exports/theme_04_app_icon_1024.png">Icon PNG</a></div></div></article>
+      <article class="asset-card theme-pair"><div class="stage"><img src="_logo_flat/theme_05_media_avatar.svg" alt="Theme 05 media avatar"><img src="_logo_flat/theme_05_app_icon.svg" alt="Theme 05 app icon"></div><div class="meta"><div class="name">05 Ion Indigo</div><div class="note">有一点靛紫差异，记忆点更强但偏离终版更远。</div><div class="downloads"><a class="download" href="_logo_flat/theme_05_media_avatar.svg">头像 SVG</a><a class="download" href="_exports/theme_05_media_avatar_1080.png">头像 PNG</a><a class="download" href="_logo_flat/theme_05_app_icon.svg">Icon SVG</a><a class="download" href="_exports/theme_05_app_icon_1024.png">Icon PNG</a></div></div></article>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="mp-final-azure">
+<head>
+<meta charset="UTF-8">
+<title>memparcel · 02 Home Theme Preview</title>
+<link rel="stylesheet" href="shared.css">
+<script src="theme.js"></script>
+<style>
+  /* ─── 左栏：队列 ─── */
+  .queue-panel {
+    width: 300px; flex-shrink: 0;
+    background: var(--surface);
+    display: flex; flex-direction: column;
+    border-right: 1px solid var(--stone);
+  }
+  .queue-head {
+    padding: 28px 24px 22px;
+    flex-shrink: 0;
+  }
+  .queue-head .label {
+    font-family: var(--mono); font-size: 10px;
+    color: var(--mute); letter-spacing: 0.22em;
+    text-transform: uppercase; font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .queue-head .count-line {
+    display: flex; align-items: baseline; gap: 12px;
+    margin-bottom: 24px;
+  }
+  .queue-head .count-line .big {
+    font-size: 28px; font-weight: 600; letter-spacing: -0.02em;
+    color: var(--error);
+  }
+  .queue-head .count-line .sub {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--mute); letter-spacing: 0.06em;
+  }
+  .queue-filter { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .queue-list { flex: 1; overflow-y: auto; padding: 4px 0 24px; }
+  .queue-item {
+    padding: 20px 24px;
+    cursor: pointer;
+    transition: background 0.12s;
+    border-left: 2px solid transparent;
+    position: relative;
+  }
+  .queue-item + .queue-item { margin-top: 0; }
+  .queue-item:hover { background: var(--surface-2); }
+  .queue-item.is-active {
+    background: var(--surface-2);
+    border-left-color: var(--accent);
+  }
+  .queue-item-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px; gap: 8px;
+  }
+  .queue-item-source {
+    font-family: var(--mono); font-size: 10px;
+    color: var(--mute-2); letter-spacing: 0.16em;
+    text-transform: uppercase; font-weight: 700;
+  }
+  .queue-item-title {
+    font-size: 13.5px; font-weight: 500;
+    color: var(--text); line-height: 1.75;
+    letter-spacing: 0.04em;
+    margin-bottom: 14px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .queue-item-time {
+    font-family: var(--mono); font-size: 10px; color: var(--mute);
+    letter-spacing: 0.04em;
+  }
+  .queue-item.is-processing { opacity: 0.55; }
+  .queue-item.is-processing .queue-item-title { font-weight: 400; }
+  .queue-item.is-processing:hover { opacity: 0.85; }
+
+  /* ─── 主区：单焦点详情 ─── */
+  .detail-panel {
+    flex: 1; min-width: 0;
+    display: flex; flex-direction: column;
+    background: var(--bg);
+    overflow-y: auto;
+  }
+  .detail-stage {
+    max-width: 760px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 88px 64px 120px;
+  }
+  .detail-head {
+    margin-bottom: 48px;
+  }
+  .detail-head .meta-row {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 20px;
+  }
+  .detail-title {
+    font-size: 26px; font-weight: 600; letter-spacing: -0.015em;
+    line-height: 1.45; color: var(--text);
+  }
+
+  /* 状态行 + 隐藏修改 toggle */
+  .status-row {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 0 0 56px;
+    padding: 18px 0;
+    border-top: 1px solid var(--stone);
+    border-bottom: 1px solid var(--stone);
+  }
+  .pipeline-inline {
+    display: flex; align-items: center; gap: 14px;
+    font-family: var(--mono); font-size: 11px;
+    color: var(--mute); letter-spacing: 0.12em;
+    text-transform: uppercase; font-weight: 700;
+  }
+  .pipeline-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--stone-strong); flex-shrink: 0;
+  }
+  .pipeline-dot.done { background: var(--success); }
+  .pipeline-dot.active {
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .pipeline-inline .step {
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .pipeline-inline .step.is-current { color: var(--accent); }
+  .pipeline-inline .arrow {
+    color: var(--mute-2); font-size: 10px;
+  }
+
+  /* 隐藏修改 toggle */
+  .diff-toggle {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent; border: none;
+    padding: 4px 4px;
+    font-family: var(--mono); font-size: 10px;
+    color: var(--mute); letter-spacing: 0.16em;
+    text-transform: uppercase; font-weight: 700;
+    cursor: pointer; transition: color 0.15s;
+  }
+  .diff-toggle:hover { color: var(--text-2); }
+  .diff-toggle.is-on { color: var(--accent); }
+  .diff-toggle .sw {
+    width: 26px; height: 14px;
+    background: var(--stone-strong); border-radius: 7px;
+    position: relative; transition: background 0.15s;
+    flex-shrink: 0;
+  }
+  .diff-toggle .sw::after {
+    content: ""; position: absolute;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--mute); top: 2px; left: 2px;
+    transition: all 0.18s;
+  }
+  .diff-toggle.is-on .sw { background: var(--accent); }
+  .diff-toggle.is-on .sw::after { background: var(--bg); left: 14px; }
+
+  /* AI 摘要 */
+  .ai-summary {
+    background: var(--surface);
+    border-left: 2px solid var(--accent);
+    padding: 22px 26px;
+    margin-bottom: 56px;
+    font-size: 13.5px; line-height: 2;
+    letter-spacing: 0.05em;
+    color: var(--text-2);
+  }
+  .ai-summary .label {
+    font-family: var(--mono); font-size: 10px;
+    color: var(--accent); letter-spacing: 0.22em;
+    text-transform: uppercase; font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  /* 正文 —— 字号略小 + 行高加大 + 字间距打开 */
+  .content-block {
+    font-size: 14.5px; line-height: 2.15;
+    letter-spacing: 0.05em;
+    color: var(--text);
+    margin-bottom: 56px;
+  }
+  .content-block p {
+    margin-bottom: 36px;
+    display: flex; align-items: flex-start; gap: 22px;
+  }
+  .content-block p:last-child { margin-bottom: 0; }
+  .content-block .speaker {
+    flex-shrink: 0; margin-top: 8px;
+    width: 28px; height: 28px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.04em; font-weight: 700;
+    border-radius: 2px;
+    background: transparent;
+    color: var(--mute);
+    border: 1px solid var(--stone-strong);
+  }
+  .content-block .speaker.is-b { color: var(--accent); border-color: var(--accent-soft); }
+  .content-block .line { flex: 1; }
+
+  /* 删除（默认显示删除标记） */
+  .content-block .del {
+    color: var(--mute-2);
+    text-decoration: line-through;
+    text-decoration-color: var(--stone-strong);
+    text-decoration-thickness: 1px;
+  }
+  /* 隐藏修改 = 看原文：废话以普通文本呈现，不带删除线 */
+  .content-block.diff-hidden .del {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  /* 补充（默认显示，点击 - 删除） */
+  .content-block .add {
+    color: var(--warning);
+    background: var(--warning-soft);
+    padding: 0 6px;
+    border-radius: 2px;
+    border: 1px dashed var(--warning-ring);
+    font-size: 0.94em;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .content-block .add::before {
+    content: "−";
+    font-family: var(--mono); font-weight: 700;
+    margin-right: 5px; opacity: 0.7;
+  }
+  .content-block .add:hover {
+    background: var(--error-soft);
+    border-color: var(--error);
+    color: var(--error);
+  }
+  .content-block .add:hover::before { opacity: 1; }
+  .content-block.diff-hidden .add { display: none; }
+
+  /* 标签区 */
+  .tags-section {
+    margin-bottom: 48px;
+  }
+  .tags-section .label {
+    font-family: var(--mono); font-size: 10px;
+    color: var(--mute); letter-spacing: 0.22em;
+    text-transform: uppercase; font-weight: 700;
+    margin-bottom: 18px;
+  }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* 标签行容器：tags 左侧，confirm 右侧，同行 */
+  .tags-row-wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px;
+  }
+  .tag-list { flex: 1; }
+
+  /* 确认按钮 —— 与标签同高，inline */
+  .btn-confirm {
+    width: 26px; height: 26px; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--accent); color: var(--bg);
+    border: none; border-radius: 2px;
+    cursor: pointer; transition: all 0.18s;
+  }
+  .btn-confirm:hover { background: var(--accent-hover); transform: translateX(2px); }
+  .btn-confirm svg { display: block; }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span> memparcel</div>
+    <nav class="nav-tabs">
+      <a href="https://memparcel-prototype.vercel.app/03-library-graph.html" class="nav-tab">记忆库</a>
+      <a href="02-home.html" class="nav-tab is-active">任务列表 <span class="badge">12</span></a>
+    </nav>
+    <div class="topbar-actions">
+      <div class="palette-switcher" aria-label="palette switcher">
+        <button class="palette-btn is-active" data-palette="mp-final-azure" onclick="setPalette('mp-final-azure')">01</button>
+        <button class="palette-btn" data-palette="mp-cyan-vault" onclick="setPalette('mp-cyan-vault')">02</button>
+        <button class="palette-btn" data-palette="mp-polar-signal" onclick="setPalette('mp-polar-signal')">03</button>
+        <button class="palette-btn" data-palette="mp-frosted-steel" onclick="setPalette('mp-frosted-steel')">04</button>
+        <button class="palette-btn" data-palette="mp-ion-indigo" onclick="setPalette('mp-ion-indigo')">05</button>
+        <button class="palette-btn" data-palette="mp-final-azure-light" onclick="setPalette('mp-final-azure-light')">01L</button>
+        <button class="palette-btn" data-palette="mp-polar-signal-light" onclick="setPalette('mp-polar-signal-light')">03L</button>
+        <button class="palette-btn" data-palette="mp-ion-indigo-light" onclick="setPalette('mp-ion-indigo-light')">05L</button>
+      </div>
+      <button class="theme-toggle" onclick="toggleTheme()" title="切换主题" aria-label="theme">
+        <svg class="ti-dark" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ti-light" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <a href="https://memparcel-prototype.vercel.app/04-profile.html" class="avatar-trigger" title="我的">YS</a>
+    </div>
+  </header>
+
+  <div class="app-main">
+
+    <!-- LEFT: 队列 -->
+    <aside class="queue-panel">
+      <div class="queue-head">
+        <div class="label">待确认 · Pending</div>
+        <div class="count-line">
+          <span class="big">12</span>
+          <span class="sub">/ 47 本周</span>
+        </div>
+        <div class="queue-filter">
+          <button class="tag is-active">全部<span class="count">12</span></button>
+          <button class="tag">文本<span class="count">8</span></button>
+          <button class="tag">音频<span class="count">4</span></button>
+        </div>
+      </div>
+
+      <div class="queue-list">
+
+        <!-- 待确认 排在最前 -->
+        <div class="queue-item is-active">
+          <div class="queue-item-head">
+            <span class="queue-item-source">音频 · m4a</span>
+            <span class="status status-pending"><span class="dot"></span>待确认</span>
+          </div>
+          <div class="queue-item-title">关于 Memparcel 第一期录音转写选型的讨论纪要</div>
+          <span class="queue-item-time">14:22 · 22 min</span>
+        </div>
+
+        <div class="queue-item">
+          <div class="queue-item-head">
+            <span class="queue-item-source">对话 · md</span>
+            <span class="status status-pending"><span class="dot"></span>待确认</span>
+          </div>
+          <div class="queue-item-title">CC 用户对"挂件型记忆产品"的访谈反馈</div>
+          <span class="queue-item-time">11:08 · 4.8K 字</span>
+        </div>
+
+        <div class="queue-item">
+          <div class="queue-item-head">
+            <span class="queue-item-source">文档 · pdf</span>
+            <span class="status status-pending"><span class="dot"></span>待确认</span>
+          </div>
+          <div class="queue-item-title">$5/月 订阅定价的成本结构推算</div>
+          <span class="queue-item-time">昨日 22:14 · 3 页</span>
+        </div>
+
+        <div class="queue-item">
+          <div class="queue-item-head">
+            <span class="queue-item-source">手动 · 粘贴</span>
+            <span class="status status-pending"><span class="dot"></span>待确认</span>
+          </div>
+          <div class="queue-item-title">Glacier 设计系统的 Type Scale 调整笔记</div>
+          <span class="queue-item-time">昨日 16:01 · 1.4K 字</span>
+        </div>
+
+        <div class="queue-item">
+          <div class="queue-item-head">
+            <span class="queue-item-source">对话 · md</span>
+            <span class="status status-pending"><span class="dot"></span>待确认</span>
+          </div>
+          <div class="queue-item-title">三级整理流水线的职责切分讨论</div>
+          <span class="queue-item-time">昨日 14:22 · 3.2K 字</span>
+        </div>
+
+        <div class="queue-item">
+          <div class="queue-item-head">
+            <span class="queue-item-source">手动 · 粘贴</span>
+            <span class="status status-pending"><span class="dot"></span>待确认</span>
+          </div>
+          <div class="queue-item-title">"Memparcel 是挂件不是产品"——定位语的多次推敲</div>
+          <span class="queue-item-time">5/11 · 2.6K 字</span>
+        </div>
+
+        <!-- 转写中 排第二 -->
+        <div class="queue-item is-processing">
+          <div class="queue-item-head">
+            <span class="queue-item-source">音频 · mp3</span>
+            <span class="status status-transcribing"><span class="dot"></span>转写中</span>
+          </div>
+          <div class="queue-item-title">与技术联创的产品 sync · 录音</div>
+          <span class="queue-item-time">09:45 · 46 min</span>
+        </div>
+
+        <!-- 整理中 排第三 -->
+        <div class="queue-item is-processing">
+          <div class="queue-item-head">
+            <span class="queue-item-source">对话 · json</span>
+            <span class="status status-processing"><span class="dot"></span>整理中</span>
+          </div>
+          <div class="queue-item-title">关于知识图谱前端选型的快速对比</div>
+          <span class="queue-item-time">昨日 18:33 · 2.1K 字</span>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- 主区：单焦点详情 -->
+    <main class="detail-panel">
+      <div class="detail-stage">
+
+        <header class="detail-head">
+          <div class="meta-row">
+            <span class="overline">音频 · 22 min</span>
+            <span class="overline" style="opacity:0.4">/</span>
+            <span class="meta">今日 14:22</span>
+          </div>
+          <h2 class="detail-title">关于 Memparcel 第一期录音转写选型的讨论纪要</h2>
+        </header>
+
+        <!-- 状态行：inline 流水线 + 隐藏修改 -->
+        <div class="status-row">
+          <div class="pipeline-inline">
+            <span class="step"><span class="pipeline-dot done"></span>转写</span>
+            <span class="arrow">→</span>
+            <span class="step"><span class="pipeline-dot done"></span>清洗与初始打标</span>
+            <span class="arrow">→</span>
+            <span class="step is-current"><span class="pipeline-dot active"></span>等你确认</span>
+            <span class="arrow">→</span>
+            <span class="step"><span class="pipeline-dot"></span>深度整理</span>
+          </div>
+          <button class="diff-toggle is-on" id="diff-btn" onclick="toggleDiff()">
+            <span class="sw"></span>
+            <span id="diff-label">隐藏修改</span>
+          </button>
+        </div>
+
+        <!-- 标签 + 确认 同行 -->
+        <div class="tags-section">
+          <div class="label">标签</div>
+          <div class="tags-row-wrap">
+            <div class="tag-list">
+              <span class="tag tag-removable">录音转写 <span class="x">×</span></span>
+              <span class="tag tag-removable">技术选型 <span class="x">×</span></span>
+              <span class="tag tag-removable">成本控制 <span class="x">×</span></span>
+              <span class="tag tag-removable">第一期 <span class="x">×</span></span>
+              <button class="tag-add" title="新增标签" aria-label="add tag">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+            <button class="btn-confirm" title="确认这条（⌘↵）" aria-label="confirm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- AI 摘要 -->
+        <div class="ai-summary">
+          <div class="label">AI 摘要</div>
+          团队就第一期音频转写方案进行评估：候选包括 OpenAI 系、阿里云、腾讯云、Groq Whisper API 与本地 Whisper 部署。综合成本、质量与延迟后，备选锁定其中一家国内云方案。第一期不设使用上限，转写成本由我方承担，目的是观察用户实际行为；外部版上线前再根据数据决定是否设上限或将成本转嫁给用户。
+        </div>
+
+        <!-- 正文 -->
+        <div class="content-block" id="content">
+
+          <p>
+            <span class="speaker">A</span>
+            <span class="line">
+              <span class="del">嗯，那个，我们今天</span>看看第一期录音转写的选型。<span class="del">就是</span>候选有几个：海外的 OpenAI / Groq，国内的几家云厂商，还有本地 Whisper 部署。<span class="add" onclick="this.remove()" title="点击删除此补充">海外候选目前能稳定调用的还包括 Deepgram 与 AssemblyAI。</span>
+            </span>
+          </p>
+
+          <p>
+            <span class="speaker is-b">B</span>
+            <span class="line">
+              <span class="del">嗯嗯，我先说一下哈。</span>国内云方案单价大概 ¥1/小时，<span class="del">就是 1 块钱一个小时，对，这个</span>价格在国内比较有竞争力。<span class="del">那个</span>质量上从内部反馈看也 OK。
+            </span>
+          </p>
+
+          <p>
+            <span class="speaker">A</span>
+            <span class="line">
+              Groq 的 Whisper API 速度极快，单价虽高一些但对实时场景更合适。本地 Whisper 边际成本几乎为零，缺点是吃 GPU。<span class="add" onclick="this.remove()" title="点击删除此补充">如果第一期未来要做"边录边转"，Groq 是最低延迟选项。</span>
+            </span>
+          </p>
+
+          <p>
+            <span class="speaker is-b">B</span>
+            <span class="line">
+              结论：第一期保持选型开放，暂锁国内云方案为备选。由技术联创综合成本与质量定。不设使用上限——目的是观察用户实际上传行为，再决定外部版策略。<span class="del">就是说啊，我们先放开看一阵子。</span>
+            </span>
+          </p>
+
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+</div>
+
+<!-- ─── 全局 AI 对话栏 ─── -->
+<div class="chatbar">
+  <div class="chatbar-pill" onclick="openChat()">
+    <span class="chatbar-icon">✦</span>
+    <input class="chatbar-input" type="text" placeholder="问 Memparcel 任何问题，或拖文件进来上传…" onfocus="openChat()" readonly>
+    <div class="chatbar-actions">
+      <button class="chatbar-btn-upload" title="上传文件" aria-label="upload">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+      </button>
+      <button class="chatbar-btn-send" title="发送" aria-label="send">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 展开的对话面板 ─── -->
+<div class="chat-overlay" id="chat-overlay" onclick="if(event.target===this)closeChat()">
+  <div class="chat-panel">
+    <div class="chat-conversation">
+
+      <div class="chat-msg is-ai">
+        <div class="chat-bubble">
+          <div class="author">memparcel</div>
+          你今天有 <strong style="color:var(--error)">12 条待确认</strong>，要从最早的一条开始吗？也可以直接告诉我你想做什么——查记忆、合并标签、上传新内容、整理一周思考…
+        </div>
+      </div>
+
+      <div class="chat-msg is-self">
+        <div class="chat-bubble">
+          <div class="author">叶颖诗</div>
+          帮我查一下我对"挂件不是产品"这个定位写过哪些
+        </div>
+      </div>
+
+      <div class="chat-msg is-ai">
+        <div class="chat-bubble">
+          <div class="author">memparcel</div>
+          找到 6 条相关记忆，主要分布在 5/8 至 5/11 之间。核心论点：不卷 CC/Cursor 生产力、不卷 Notion/Obsidian PKM，填的是 AI 生产工具与记忆产品的夹缝。
+          <div class="action-card">
+            <div>
+              <div class="label">最相关</div>
+              <div class="name">"Memparcel 是挂件不是产品"——定位语的多次推敲</div>
+            </div>
+            <a href="#" style="color:var(--accent); font-family:var(--mono); font-size:11px; letter-spacing:0.16em; text-decoration:none">打开 →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-msg is-self">
+        <div class="chat-bubble">
+          <div class="author">叶颖诗</div>
+          把"录音转写"标签合并到"技术决策"
+        </div>
+      </div>
+
+      <div class="chat-msg is-ai">
+        <div class="chat-bubble">
+          <div class="author">memparcel</div>
+          找到 18 条带"录音转写"标签的记忆。合并后这些条目的标签会同时含"技术决策"，"录音转写"标签会被移除。
+          <div class="action-card">
+            <div>
+              <div class="label">待执行</div>
+              <div class="name">合并 录音转写 → 技术决策 · 18 条</div>
+            </div>
+            <button class="btn btn-primary btn-sm">确认合并</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="chat-foot">
+      <div class="chatbar-pill">
+        <span class="chatbar-icon">✦</span>
+        <input class="chatbar-input" type="text" placeholder="继续问 …" autofocus>
+        <div class="chatbar-actions">
+          <button class="chatbar-btn-upload" title="上传文件" aria-label="upload">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          </button>
+          <button class="chatbar-btn-send" title="发送" aria-label="send">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="chat-close-hint">
+        按 <kbd>ESC</kbd> 关闭对话
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggleDiff() {
+    var c = document.getElementById('content');
+    var b = document.getElementById('diff-btn');
+    var l = document.getElementById('diff-label');
+    c.classList.toggle('diff-hidden');
+    b.classList.toggle('is-on');
+    l.textContent = c.classList.contains('diff-hidden') ? '查看修改' : '隐藏修改';
+  }
+  function openChat() {
+    document.getElementById('chat-overlay').classList.add('is-open');
+    setTimeout(function(){
+      var i = document.querySelector('.chat-foot .chatbar-input');
+      if (i) i.focus();
+    }, 50);
+  }
+  function closeChat() { document.getElementById('chat-overlay').classList.remove('is-open'); }
+  document.addEventListener('keydown', function(e) {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); openChat(); }
+    if (e.key === 'Escape') closeChat();
+  });
+</script>
+
+  <div class="theme-chip" id="theme-chip">01 · Final Azure</div>
+</body>
+</html>
