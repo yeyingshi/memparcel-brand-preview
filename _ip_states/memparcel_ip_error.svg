@@ -32,6 +32,14 @@
     <filter id="symbol-shadow" x="-40%" y="-40%" width="180%" height="180%">
       <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#03111B" flood-opacity="0.16"/>
     </filter>
+    <linearGradient id="head-mask-gradient" x1="0" y1="390" x2="0" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.52" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+    <mask id="head-soft-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="680">
+      <rect x="0" y="0" width="1024" height="680" fill="url(#head-mask-gradient)"/>
+    </mask>
     <g id="mark-b" transform="translate(0 1024) scale(.1 -.1)">
       <path d="M4923 8251 c-18 -5 -33 -6 -33 -4 0 3 -7 0 -14 -7 -8 -6 -25 -11 -38
 -9 -13 1 -30 -1 -38 -4 -8 -3 -63 -17 -121 -30 -121 -29 -312 -101 -409 -154
@@ -79,13 +87,16 @@
     </path>
     <path d="M590 250 C640 210 720 220 746 270 C768 312 716 344 672 318 C638 298 652 260 690 262" fill="none" stroke="#B5E1EA" stroke-width="13" stroke-linecap="round" opacity="0.68"/>
   </g>
-  <g id="error-mark">
-    <animateTransform attributeName="transform" type="rotate" values="-5 512 610; 6 512 610; -4 512 610; 5 512 610; -5 512 610" dur=".95s" repeatCount="indefinite"/>
-    <g id="ip-mark" transform="translate(520 610) rotate(82 512 512) scale(1.08) translate(-512 -512)" filter="url(#soft-shadow)" opacity="0.96">
+  <g id="error-base" transform="translate(512 560) scale(1.18) translate(-512 -512)" filter="url(#soft-shadow)" opacity="0.96">
+    <use href="#mark-b" fill="url(#mark-blue)"/>
+    <use href="#mark-b" fill="url(#mark-light)" opacity="0.55"/>
+  </g>
+  <g id="error-head">
+    <animateTransform attributeName="transform" type="rotate" values="-5 512 520; 6 512 520; -4 512 520; 5 512 520; -5 512 520" dur="1.43s" repeatCount="indefinite"/>
+    <g id="ip-mark" transform="translate(512 560) scale(1.18) translate(-512 -512)" opacity="0.34" mask="url(#head-soft-mask)">
       <use href="#mark-b" fill="url(#mark-blue)"/>
       <use href="#mark-b" fill="url(#mark-light)" opacity="0.55"/>
     </g>
   </g>
-  <ellipse cx="520" cy="850" rx="250" ry="32" fill="#03111B" opacity="0.10"/>
 
 </svg>

@@ -32,6 +32,14 @@
     <filter id="symbol-shadow" x="-40%" y="-40%" width="180%" height="180%">
       <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#03111B" flood-opacity="0.16"/>
     </filter>
+    <linearGradient id="head-mask-gradient" x1="0" y1="390" x2="0" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.52" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+    <mask id="head-soft-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="680">
+      <rect x="0" y="0" width="1024" height="680" fill="url(#head-mask-gradient)"/>
+    </mask>
     <g id="mark-b" transform="translate(0 1024) scale(.1 -.1)">
       <path d="M4923 8251 c-18 -5 -33 -6 -33 -4 0 3 -7 0 -14 -7 -8 -6 -25 -11 -38
 -9 -13 1 -30 -1 -38 -4 -8 -3 -63 -17 -121 -30 -121 -29 -312 -101 -409 -154
@@ -68,35 +76,42 @@
     </g>
   </defs>
   <style>
-    .bubble-dot { transform-box: fill-box; transform-origin: center; }
+    .bubble-seed, .thought-bubble { transform-box: fill-box; transform-origin: center; }
   </style>
 
   <g class="bubbles" filter="url(#symbol-shadow)">
-    <g class="bubble-dot">
-      <animateTransform attributeName="transform" type="translate" values="0 46; 0 12; 0 -54" keyTimes="0; .42; 1" dur="2.2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0; .96; .72; 0" keyTimes="0; .22; .72; 1" dur="2.2s" repeatCount="indefinite"/>
-      <circle cx="610" cy="142" r="30" fill="url(#ice)"/>
+    <g class="bubble-seed" opacity="0">
+      <animateTransform attributeName="transform" type="translate" values="0 18; 18 -8; 42 -34" keyTimes="0; .55; 1" dur="3.2s" begin=".42s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0; .68; .42; 0" keyTimes="0; .22; .62; 1" dur="3.2s" begin=".42s" repeatCount="indefinite"/>
+      <circle cx="602" cy="240" r="10" fill="#9AAAB5"/>
     </g>
-    <g class="bubble-dot" opacity="0">
-      <animateTransform attributeName="transform" type="translate" values="0 56; 0 14; 0 -62" keyTimes="0; .46; 1" dur="2.6s" begin=".35s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0; .88; .64; 0" keyTimes="0; .26; .74; 1" dur="2.6s" begin=".35s" repeatCount="indefinite"/>
-      <circle cx="682" cy="96" r="21" fill="url(#ice)"/>
+    <g class="bubble-seed" opacity="0">
+      <animateTransform attributeName="transform" type="translate" values="0 22; 22 -12; 52 -48" keyTimes="0; .55; 1" dur="3.2s" begin=".55s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0; .8; .5; 0" keyTimes="0; .22; .64; 1" dur="3.2s" begin=".55s" repeatCount="indefinite"/>
+      <circle cx="646" cy="206" r="14" fill="#C7D4DA"/>
     </g>
-    <g class="bubble-dot" opacity="0">
-      <animateTransform attributeName="transform" type="translate" values="0 48; 0 10; 0 -50" keyTimes="0; .42; 1" dur="2.1s" begin=".85s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0; .78; .52; 0" keyTimes="0; .25; .75; 1" dur="2.1s" begin=".85s" repeatCount="indefinite"/>
-      <circle cx="748" cy="80" r="13" fill="#BFEAF4"/>
+    <g class="bubble-seed" opacity="0">
+      <animateTransform attributeName="transform" type="translate" values="0 20; 18 -18; 42 -60" keyTimes="0; .56; 1" dur="3.2s" begin=".72s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0; .72; .42; 0" keyTimes="0; .2; .62; 1" dur="3.2s" begin=".72s" repeatCount="indefinite"/>
+      <circle cx="696" cy="170" r="9" fill="#7D8D96"/>
     </g>
-    <g class="bubble-dot" opacity="0">
-      <animateTransform attributeName="transform" type="translate" values="0 38; 0 4; 0 -44" keyTimes="0; .44; 1" dur="2.4s" begin="1.25s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0; .7; .42; 0" keyTimes="0; .24; .74; 1" dur="2.4s" begin="1.25s" repeatCount="indefinite"/>
-      <circle cx="566" cy="198" r="15" fill="#D9F3FA"/>
+    <g class="thought-bubble" opacity="0">
+      <circle cx="705" cy="124" r="1" fill="url(#ice)">
+        <animate attributeName="r" values="1;1;42;56;56;1" keyTimes="0;.33;.52;.68;.86;1" dur="3.2s" repeatCount="indefinite"/>
+      </circle>
+      <animate attributeName="opacity" values="0;0;.9;.96;.78;0" keyTimes="0;.34;.52;.7;.88;1" dur="3.2s" repeatCount="indefinite"/>
     </g>
-    <path d="M595 182 C562 206 556 238 578 268" fill="none" stroke="#B5E1EA" stroke-width="12" stroke-linecap="round" opacity="0.32"/>
   </g>
-  <g id="ip-mark" transform="translate(512 560) scale(1.18) translate(-512 -512)" filter="url(#soft-shadow)" opacity="1">
+  <g id="thinking-base" transform="translate(512 560) scale(1.18) translate(-512 -512)" filter="url(#soft-shadow)" opacity="1">
     <use href="#mark-b" fill="url(#mark-blue)"/>
     <use href="#mark-b" fill="url(#mark-light)" opacity="0.55"/>
+  </g>
+  <g id="thinking-head">
+    <animateTransform attributeName="transform" type="rotate" values="0 512 520;7 512 520;2 512 520;0 512 520;0 512 520" keyTimes="0;.12;.22;.32;1" dur="3.2s" repeatCount="indefinite"/>
+    <g id="ip-mark" transform="translate(512 560) scale(1.18) translate(-512 -512)" opacity="0.34" mask="url(#head-soft-mask)">
+      <use href="#mark-b" fill="url(#mark-blue)"/>
+      <use href="#mark-b" fill="url(#mark-light)" opacity="0.55"/>
+    </g>
   </g>
 
 </svg>
